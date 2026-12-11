@@ -6,22 +6,10 @@ export const contentType = "image/png";
 export default function Icon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          alignItems: "center",
-          background: "#10213a",
-          color: "#f8fbff",
-          display: "flex",
-          fontFamily: "Arial, sans-serif",
-          fontSize: 35,
-          fontWeight: 900,
-          height: "100%",
-          justifyContent: "center",
-          letterSpacing: -4,
-          width: "100%",
-        }}
-      >
-        W<span style={{ color: "#77adf5", fontFamily: "Georgia, serif" }}>i</span>T
+      <div style={{ display: "flex", width: 64, height: 64, borderRadius: 16, background: "#514aff", alignItems: "center", justifyContent: "center", gap: 4 }}>
+        <div style={{ width: 6, height: 24, borderRadius: 3, transform: "skewX(18deg)", background: "#ffffff" }} />
+        <div style={{ width: 6, height: 24, borderRadius: 3, transform: "skewX(-18deg)", background: "#ffffff" }} />
+        <div style={{ width: 6, height: 24, borderRadius: 3, transform: "skewX(-18deg)", background: "#c4c4ff" }} />
       </div>
     ),
     size,

@@ -1,19 +1,23 @@
+import { ClosingBand } from "./components/ClosingBand";
+import { ProjectGrid } from "./components/ProjectGrid";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import { WebsitePreview } from "./components/WebsitePreview";
 
 const offerings = [
   {
     title: "Websites & redesigns",
-    description: "Show people what you do, where you work, and how to get in touch. Built for customers looking you up on their phones.",
+    description: "Make it easy for customers to find you, understand what you do, and take the next step from their phones.",
+    icon: "browser",
   },
   {
     title: "Portfolios & catalogs",
-    description: "Give customers a place to browse your projects or products and ask about a piece, a service, or a custom order.",
+    description: "Give your products and projects a place to shine, with a clear path to ask about a piece, service, or custom order.",
+    icon: "gallery",
   },
   {
     title: "Tools & updates",
-    description: "Add online booking or payments, pick up where an old site left off, or build a tool for a job you do every day.",
+    description: "Connect booking or payments, improve the website you already have, or build a tool for a job you do every day.",
+    icon: "tools",
   },
 ];
 
@@ -42,61 +46,79 @@ export default function Home() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader />
       <main id="main-content">
-        <section className="home-hero section-shell" id="top">
-          <div className="hero-copy">
-            <h1>Web design for <span>Greater Philadelphia.</span></h1>
-            <p className="hero-intro">I’m Ethan Witkowski. I design and build websites for small businesses, from the shops on your block to the contractors who work across the region.</p>
-            <div className="actions">
-              <a className="button" href="/contact" data-track="cta_start_project">
-                Discuss your website <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link" href="/work" data-track="view_work">
-                See my work <span aria-hidden="true">↗</span>
-              </a>
+        <section className="home-hero" id="top">
+          <div className="section-shell hero-stage">
+            <div className="hero-art" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 720px)" srcSet="/studio/indigo-ribbon-small.webp" />
+                <img src="/studio/indigo-ribbon.webp" width="1536" height="1024" alt="" fetchPriority="high" />
+              </picture>
+            </div>
+            <div className="hero-copy">
+              <p className="eyebrow hero-eyebrow">Independent web design · Greater Philadelphia</p>
+              <h1>Websites built<br /><span>to stand out.</span></h1>
+              <p className="hero-intro">I’m Ethan Witkowski. I design and build custom websites that help Philadelphia-area small businesses make a strong first impression.</p>
+              <div className="actions">
+                <a className="button" href="/contact" data-track="cta_start_project">Start a project <span aria-hidden="true">↗</span></a>
+                <a className="button button-outline" href="#selected-work" data-track="view_work">See my work <span aria-hidden="true">↓</span></a>
+              </div>
             </div>
           </div>
-
-          <WebsitePreview />
         </section>
 
-        <section className="service-band" aria-labelledby="service-area-title">
-          <div className="section-shell service-band-inner">
-            <h2 id="service-area-title">Where I work</h2>
-            <p>Philadelphia and the surrounding suburbs.</p>
-          </div>
-        </section>
+        <div className="service-band">
+          <ul className="section-shell service-band-inner">
+            <li>Philadelphia and the surrounding suburbs</li>
+            <li>Design and development by Ethan</li>
+            <li>Built for you to own</li>
+          </ul>
+        </div>
 
-        <section className="section-shell section-block" id="possibilities" aria-labelledby="home-services-title">
+        <section className="section-shell section-block" id="selected-work" aria-labelledby="selected-work-title">
           <div className="section-heading">
-            <h2 id="home-services-title">What I build</h2>
-            <a className="text-link" href="/services">View services <span aria-hidden="true">↗</span></a>
+            <div>
+              <p className="eyebrow">Portfolio</p>
+              <h2 id="selected-work-title">Selected work</h2>
+            </div>
+            <a className="text-link" href="/work" data-track="view_work">View all projects <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="offerings">
-            {offerings.map(({ title, description }) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
+          <ProjectGrid featured />
         </section>
 
-        <section className="ownership-band" id="ownership" aria-labelledby="ownership-title">
-          <div className="section-shell split-section">
-            <h2 id="ownership-title">Your website stays yours.</h2>
-            <div>
-              <p>You keep control of your domain and accounts. After final payment, I hand over the project files and show you how to run the site. You can come back to me for updates whenever you need them.</p>
-              <a className="text-link" href="/services#ownership-details">How the handoff works <span aria-hidden="true">↗</span></a>
+        <section className="light-band" id="possibilities" aria-labelledby="home-services-title">
+          <div className="section-shell section-block">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Services</p>
+                <h2 id="home-services-title">What I build</h2>
+              </div>
+              <a className="text-link" href="/services">Explore services <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="offerings">
+              {offerings.map(({ title, description, icon }) => (
+                <article key={title}>
+                  <div className={`service-icon service-icon-${icon}`} aria-hidden="true"><i /><i /><i /></div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="section-shell split-section section-block" id="about" aria-labelledby="about-title">
-          <h2 id="about-title">Work directly with me.</h2>
-          <div>
-            <p>I handle the design, code, and launch. If you have a question about the project or want to change something, you’ll talk to the person who built it.</p>
+        <section className="section-shell section-block home-approach" id="ownership" aria-label="Working with WiT Web Co.">
+          <article className="approach-primary">
+            <p className="eyebrow">Ownership</p>
+            <h2>Your website stays yours.</h2>
+            <p>You control your domain and accounts. After final payment, I hand over the project files and show you how to run the site.</p>
+            <a className="text-link" href="/services#ownership-details">How the handoff works <span aria-hidden="true">↗</span></a>
+          </article>
+          <article className="approach-secondary" id="about">
+            <p className="eyebrow">About the studio</p>
+            <h2>Work directly with me.</h2>
+            <p>I handle design, development, and launch, so you’ll talk to the person building your site from the first conversation.</p>
             <a className="text-link" href="/about">Meet Ethan <span aria-hidden="true">↗</span></a>
-          </div>
+          </article>
         </section>
 
         <section className="section-shell split-section faq-section" aria-labelledby="faq-title">
@@ -111,14 +133,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="closing-band" id="contact" aria-labelledby="contact-title">
-          <div className="section-shell closing-content">
-            <h2 id="contact-title">Have a site in mind?</h2>
-            <a className="button button-light" href="/contact" data-track="cta_start_project">
-              Tell me about it <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
+        <ClosingBand title="Have a site in mind?" label="Tell me about it" />
       </main>
       <SiteFooter />
     </>

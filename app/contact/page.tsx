@@ -18,7 +18,7 @@ export default function ContactPage() {
         <section className="section-shell contact-layout" id="top">
           <div className="page-intro">
             <p className="eyebrow">Contact</p>
-            <h1>Tell me about your website.</h1>
+            <h1>Let’s talk about <span>your website.</span></h1>
             <p>A few sentences are enough. Tell me what you do, where you work, and what you’d like the site to help with.</p>
           </div>
           <ContactCard contactEmail={getContactEmail()} />

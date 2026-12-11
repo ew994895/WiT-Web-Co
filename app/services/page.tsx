@@ -1,3 +1,4 @@
+import { ClosingBand } from "../components/ClosingBand";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { pageMetadata } from "../lib/metadata";
@@ -35,13 +36,13 @@ export default function ServicesPage() {
       <main id="main-content">
         <section className="section-shell page-intro" id="top">
           <p className="eyebrow">Greater Philadelphia</p>
-          <h1>Web design services</h1>
+          <h1>Web design <span>services.</span></h1>
           <p>I build new sites and improve existing ones for small businesses. We agree on the scope, timing, and quote before work starts.</p>
         </section>
 
-        <section className="section-shell split-section section-block ruled-top" aria-labelledby="services-title">
+        <section className="section-shell section-block service-section ruled-top" aria-labelledby="services-title">
           <h2 id="services-title">What I build</h2>
-          <div className="text-list">
+          <div className="service-grid">
             {services.map(({ name, description }) => (
               <article key={name}>
                 <h3>{name}</h3>
@@ -57,7 +58,7 @@ export default function ServicesPage() {
               <h2 id="ownership-details-title">From first call to handoff</h2>
               <p>Domain renewal, hosting, business email, and other services may have ongoing fees. Your proposal lists the expected costs and who bills them.</p>
             </div>
-            <div className="text-list">
+            <div className="text-list process-list">
               {projectSteps.map(({ title, description }) => (
                 <article key={title}>
                   <h3>{title}</h3>
@@ -68,12 +69,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="closing-band" aria-labelledby="services-contact-title">
-          <div className="section-shell closing-content">
-            <h2 id="services-contact-title">Tell me what you need.</h2>
-            <a className="button button-light" href="/contact" data-track="cta_start_project">Start a project <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
+        <ClosingBand title="Tell me what you need." />
       </main>
       <SiteFooter />
     </>

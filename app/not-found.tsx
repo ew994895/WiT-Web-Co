@@ -5,8 +5,9 @@ import { SiteHeader } from "./components/SiteHeader";
 export default function NotFound() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader />
-      <main className="page-intro section-shell">
+      <main id="main-content" className="page-intro section-shell">
         <p className="eyebrow">Error 404</p>
         <h1>Page not found</h1>
         <div className="actions">

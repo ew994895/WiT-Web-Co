@@ -1,8 +1,8 @@
 "use client";
-/* eslint-disable @next/next/no-html-link-for-pages */
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Wordmark } from "./Wordmark";
 
 const navigation = [
   ["Home", "/"],
@@ -33,10 +33,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="section-shell header-inner">
-        <a className="wordmark" href="/" aria-label="WiT Web Co home">
-          <span>WiT</span>
-          <small>WEB CO.</small>
-        </a>
+        <Wordmark />
 
         <button
           ref={buttonRef}
@@ -63,7 +60,7 @@ export function SiteHeader() {
             aria-current={pathname === "/contact" ? "page" : undefined}
             data-track="cta_start_project"
           >
-            Contact <span aria-hidden="true">↗</span>
+            Let’s talk <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>

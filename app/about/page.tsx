@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
+import { ClosingBand } from "../components/ClosingBand";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { pageMetadata } from "../lib/metadata";
@@ -13,9 +15,13 @@ export default function AboutPage() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader />
       <main id="main-content">
-        <section className="section-shell page-intro" id="top">
-          <h1>I’m Ethan Witkowski.</h1>
-          <p>I run WiT Web Co. and work directly with small business owners across Greater Philadelphia.</p>
+        <section className="section-shell about-layout" id="top">
+          <div className="page-intro">
+            <p className="eyebrow">About the studio</p>
+            <h1>I’m Ethan Witkowski.</h1>
+            <p>I run WiT Web Co. and work directly with small business owners across Greater Philadelphia.</p>
+          </div>
+          <img className="about-image" src="/studio/philadelphia-evening.webp" alt="" width="1120" height="747" />
         </section>
 
         <section className="section-shell split-section section-block ruled-top" aria-labelledby="about-approach-title">
@@ -26,13 +32,7 @@ export default function AboutPage() {
             <a className="text-link" href="https://ew994895.github.io/WittysWebsite/" data-track="open_project">See my personal portfolio <span aria-hidden="true">↗</span></a>
           </div>
         </section>
-
-        <section className="closing-band" aria-labelledby="about-contact-title">
-          <div className="section-shell closing-content">
-            <h2 id="about-contact-title">Let’s talk about your website.</h2>
-            <a className="button button-light" href="/contact" data-track="cta_start_project">Get in touch <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
+        <ClosingBand title="Let’s talk about your website." label="Get in touch" />
       </main>
       <SiteFooter />
     </>

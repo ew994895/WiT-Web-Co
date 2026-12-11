@@ -1,3 +1,4 @@
+import { ClosingBand } from "../components/ClosingBand";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -15,18 +16,14 @@ export default function WorkPage() {
       <SiteHeader />
       <main id="main-content">
         <section className="section-shell page-intro" id="top">
-          <h1>Selected work</h1>
-          <p>A selection of business websites, personal products, and experiments. Open a project to take a look.</p>
+          <p className="eyebrow">Portfolio</p>
+          <h1>Selected <span>work.</span></h1>
+          <p>A selection of business websites, personal products, and experiments. Open any project to explore the live site.</p>
         </section>
         <section className="section-shell project-section" aria-label="Selected projects">
           <ProjectGrid />
         </section>
-        <section className="closing-band" aria-labelledby="work-contact-title">
-          <div className="section-shell closing-content">
-            <h2 id="work-contact-title">Have a project of your own?</h2>
-            <a className="button button-light" href="/contact" data-track="cta_start_project">Tell me about it <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
+        <ClosingBand title="Have a project of your own?" label="Tell me about it" />
       </main>
       <SiteFooter />
     </>

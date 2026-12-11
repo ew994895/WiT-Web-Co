@@ -29,7 +29,7 @@ test("server-renders the WiT Web Co homepage", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Web Design for Greater Philadelphia \| WiT Web Co\.<\/title>/i);
-  assert.match(html, /<h1>Web design for <span>Greater Philadelphia\.<\/span><\/h1>/);
+  assert.match(html, /<h1>Websites built<br\/><span>to stand out\.<\/span><\/h1>/);
   assert.match(html, /Philadelphia and the surrounding suburbs/);
   assert.match(html, /Serving Greater Philadelphia/);
   assert.match(html, /no required monthly WiT maintenance plan/i);
@@ -39,13 +39,10 @@ test("server-renders the WiT Web Co homepage", async () => {
   assert.match(html, /Meet Ethan/);
   assert.match(html, /href="\/contact"/);
   assert.match(html, /ejwit007@gmail\.com/);
-  assert.match(html, /<span>WiT<\/span><small>WEB CO\.<\/small>/);
-  assert.match(html, /Interactive design canvas/);
-  assert.match(html, /Canvas lettering/);
-  assert.match(html, /<button[^>]*aria-pressed="false"[^>]*>WEB<\/button>/);
-  assert.match(html, /<button[^>]*aria-pressed="false"[^>]*>CO\.<\/button>/);
-  assert.match(html, /Pause canvas animation/);
-  assert.match(html, /Scatter letters/);
+  assert.match(html, /brand-mark/);
+  assert.match(html, /indigo-ribbon\.webp/);
+  assert.match(html, /href="\/work#earthware"/);
+  assert.match(html, /href="\/work#games"/);
   assert.doesNotMatch(html, /AI Integrations/);
   assert.match(html, /<link(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/witwebco\.com\/?")[^>]*>/i);
   assert.match(html, /<meta(?=[^>]*\bproperty="og:site_name")(?=[^>]*\bcontent="WiT Web Co\.")[^>]*>/i);

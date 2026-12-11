@@ -135,9 +135,6 @@ not use forced package downgrades as a substitute for a tested tooling update.
 
 ## Project showcase
 
-The homepage links to four selected projects on the Work page. The gallery
-uses the original Witty Games and Witty’s Website marks and links to each live
-project.
-
-The homepage includes an interactive WiT Web Co. lettering canvas with mouse,
-touch, and keyboard controls. It respects reduced-motion preferences.
+The homepage highlights Earthware Sustainable Goods and Witty Games. The Work
+page displays screenshots and live links for all four selected projects. The
+homepage also introduces services, website ownership, and direct contact.

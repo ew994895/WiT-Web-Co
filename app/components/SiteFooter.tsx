@@ -1,21 +1,21 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
 import { PUBLIC_CONTACT_EMAIL } from "../lib/site";
+import { Wordmark } from "./Wordmark";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="section-shell footer-inner">
         <div>
-          <a className="wordmark" href="/" aria-label="WiT Web Co home">
-            <span>WiT</span>
-            <small>WEB CO.</small>
-          </a>
+          <Wordmark />
           <p>Serving Greater Philadelphia</p>
         </div>
-        <div className="footer-links">
-          <a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} data-track="email_click">{PUBLIC_CONTACT_EMAIL}</a>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <a href="/services">Services</a>
+          <a href="/work">Work</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
-        </div>
+        </nav>
+        <a className="footer-email" href={`mailto:${PUBLIC_CONTACT_EMAIL}`} data-track="email_click">{PUBLIC_CONTACT_EMAIL} <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
   );
