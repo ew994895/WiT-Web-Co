@@ -16,12 +16,12 @@ export default function PrivacyPage() {
       <SiteHeader />
       <main id="main-content" className="legal-page section-shell">
         <h1>Privacy</h1>
-        <p className="legal-updated">Last updated October 16, 2026</p>
+        <p className="legal-updated">Last updated December 10, 2026</p>
         <div className="legal-content">
           <section>
             <h2>Project inquiries</h2>
-            <p>When you email WiT Web Co., we receive your email address and the information you choose to share. We use that information only to review your request, respond, and maintain a record of the conversation.</p>
-            <p>Contact currently happens by email, handled by your email provider and our Gmail inbox. The website does not currently accept form submissions. Earlier form inquiries may remain in our website database.</p>
+            <p>When you contact WiT Web Co., we receive your email address and the details you choose to share. If you use the project form, we also receive your name and project type. We use that information only to review your request, respond, and maintain a record of the conversation.</p>
+            <p>If you use the project form, Formspree processes and stores the submission and sends it to our Gmail inbox. Formspree’s <a href="https://formspree.io/legal/privacy-policy/">privacy policy</a> explains how it handles submissions. If you email us directly, your email provider and Gmail handle the message. Earlier form inquiries may remain in our website database.</p>
           </section>
           <section>
             <h2>Site measurement</h2>

@@ -4,7 +4,7 @@ const socialImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "WiT Web Co. | Web design for Greater Philadelphia",
+  alt: "WiT Web Co. | Websites and automations for Greater Philadelphia",
 };
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {

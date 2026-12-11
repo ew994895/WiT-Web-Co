@@ -4,8 +4,8 @@ import { pageMetadata } from "./lib/metadata";
 import { getContactEmail, SITE_URL } from "./lib/site";
 import "./globals.css";
 
-const title = "Web Design for Greater Philadelphia | WiT Web Co.";
-const description = "Custom websites and redesigns for small businesses in Greater Philadelphia. Work directly with Ethan Witkowski, an independent web designer and developer.";
+const title = "Web Design & Business Automation | WiT Web Co.";
+const description = "Custom websites, workflow automation, app integrations, and business tools for small businesses in Greater Philadelphia. Work directly with Ethan Witkowski.";
 export const metadata: Metadata = {
   ...pageMetadata("/", title, description),
   metadataBase: new URL(SITE_URL),
@@ -19,7 +19,7 @@ const structuredData = {
   url: SITE_URL,
   description,
   areaServed: { "@type": "Place", name: "Greater Philadelphia" },
-  knowsAbout: ["Web design", "Web development", "Web applications", "Website maintenance"],
+  knowsAbout: ["Web design", "Web development", "Workflow automation", "Software integration", "Web applications", "Website maintenance"],
   email: getContactEmail(),
 };
 

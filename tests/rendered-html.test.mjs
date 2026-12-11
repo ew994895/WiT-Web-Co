@@ -28,8 +28,8 @@ test("server-renders the WiT Web Co homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Web Design for Greater Philadelphia \| WiT Web Co\.<\/title>/i);
-  assert.match(html, /<h1>Websites built<br\/><span>to stand out\.<\/span><\/h1>/);
+  assert.match(html, /<title>Web Design &amp; Business Automation \| WiT Web Co\.<\/title>/i);
+  assert.match(html, /<h1>Websites\.<br\/><span>Automations\.<\/span><\/h1>/);
   assert.match(html, /Philadelphia and the surrounding suburbs/);
   assert.match(html, /Serving Greater Philadelphia/);
   assert.match(html, /no required monthly WiT maintenance plan/i);
@@ -67,9 +67,10 @@ test("serves dedicated services and work pages", async () => {
 
   assert.equal(servicesResponse.status, 200);
   const servicesHtml = await servicesResponse.text();
-  assert.match(servicesHtml, /<title>Web Design Services in Greater Philadelphia \| WiT Web Co\.<\/title>/i);
+  assert.match(servicesHtml, /<title>Web Design &amp; Automation Services \| WiT Web Co\.<\/title>/i);
   assert.match(servicesHtml, /scope, timing, and quote/i);
-  assert.match(servicesHtml, /Custom Tools &amp; Integrations/i);
+  assert.match(servicesHtml, /Custom Tools &amp; Dashboards/i);
+  assert.match(servicesHtml, /Workflow Automation/);
   assert.match(servicesHtml, /From first call to handoff/i);
   assert.doesNotMatch(servicesHtml, /AI Integrations/i);
   assert.match(servicesHtml, /Updates &amp; Website Care/i);
@@ -88,6 +89,7 @@ test("serves dedicated services and work pages", async () => {
   assert.match(workHtml, /Witty’s Website/);
 
   assert.match(workHtml, /business websites, personal products, and experiments/i);
+  assert.match(workHtml, /Recruiting workflow automation/i);
   assert.match(workHtml, /https:\/\/witty-games\.ejwit004\.workers\.dev/i);
   assert.match(workHtml, /https:\/\/earthwaresg\.com\//i);
   assert.match(workHtml, /<link(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/witwebco\.com\/work")[^>]*>/i);
@@ -114,6 +116,36 @@ test("About and Contact have standalone pages and direct navigation", async () =
   }
   const contact = await (await render("/contact")).text();
   assert.match(contact, /mailto:ejwit007@gmail\.com/);
+});
+
+test("Formspree enables only the contact form and its specific browser permissions", async (t) => {
+  const previousId = process.env.FORMSPREE_FORM_ID;
+  t.after(() => {
+    if (previousId === undefined) delete process.env.FORMSPREE_FORM_ID;
+    else process.env.FORMSPREE_FORM_ID = previousId;
+  });
+
+  process.env.FORMSPREE_FORM_ID = "https://invalid.example/f/exampleid";
+  const fallback = await render("/contact");
+  assert.doesNotMatch(await fallback.text(), /<form\b/);
+  assert.doesNotMatch(fallback.headers.get("content-security-policy") ?? "", /formspree\.io/);
+
+  process.env.FORMSPREE_FORM_ID = "exampleid";
+  const response = await render("/contact");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<form\b(?=[^>]*\baction="https:\/\/formspree\.io\/f\/exampleid")(?=[^>]*\bmethod="post")[^>]*>/);
+  assert.match(html, /name="_gotcha"/);
+  assert.match(html, /name="email"/);
+  assert.match(html, /Workflow automation/);
+  assert.match(html, /mailto:ejwit007@gmail\.com/);
+  const policy = response.headers.get("content-security-policy") ?? "";
+  assert.match(policy, /form-action 'self' https:\/\/formspree\.io;/);
+  assert.match(policy, /connect-src 'self' https:\/\/formspree\.io;/);
+
+  const home = await render();
+  assert.doesNotMatch(home.headers.get("content-security-policy") ?? "", /formspree\.io/);
+  assert.doesNotMatch(await home.text(), /<form\b/);
 });
 
 test("serves discovery metadata routes", async () => {

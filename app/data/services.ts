@@ -1,18 +1,32 @@
 export const services = [
   {
-    name: "Small Business Websites",
-    description: "A new site or redesign that makes your services, hours, and contact details easy to find. I set up clear navigation, mobile layouts, and the basics for local search.",
+    id: "websites",
+    name: "Small Business Websites & Redesigns",
+    description: "Make your services, hours, and contact details easy to find with a mobile-friendly site, clear navigation, and the basics for local search.",
   },
   {
+    id: "automation",
+    name: "Workflow Automation",
+    description: "Automate recurring tasks such as routing inquiries, logging intake, sending reminders, syncing records, and following up when the next step is due.",
+  },
+  {
+    id: "custom-tools",
+    name: "Custom Tools & Dashboards",
+    description: "Give your team a single place to manage a process, see what needs attention, or turn spreadsheet data into a dashboard.",
+  },
+  {
+    id: "integrations",
+    name: "App & Website Integrations",
+    description: "Connect forms, CRMs, spreadsheets, email, and calendars. Add booking, payments, or an existing store to a website where it fits your process.",
+  },
+  {
+    id: "portfolios",
     name: "Portfolios & Catalogs",
-    description: "Galleries, catalogs, and project pages that let customers browse your work and ask about a product or a commission.",
+    description: "Give customers a place to browse your products and projects, ask about a piece, or request a custom order.",
   },
   {
+    id: "website-care",
     name: "Updates & Website Care",
-    description: "Replace old photos, add pages, or fix a frustrating part of your current site. I can also quote regular updates and reviews if you need them.",
-  },
-  {
-    name: "Custom Tools & Integrations",
-    description: "Connect booking, payments, or an existing store. I can also build dashboards and tools for work your team currently does by hand.",
+    description: "Refresh content, add pages, or fix a frustrating part of your current site. Ask about ongoing updates and reviews when you need them.",
   },
 ] as const;

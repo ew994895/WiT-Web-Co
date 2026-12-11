@@ -10,25 +10,29 @@ const offerings = [
     icon: "browser",
   },
   {
-    title: "Portfolios & catalogs",
-    description: "Give your products and projects a place to shine, with a clear path to ask about a piece, service, or custom order.",
+    title: "Workflow automation",
+    description: "Connect the apps you already use and automate repetitive steps, from intake and reminders to handoffs and follow-ups.",
     icon: "gallery",
   },
   {
-    title: "Tools & updates",
-    description: "Connect booking or payments, improve the website you already have, or build a tool for a job you do every day.",
+    title: "Custom tools & integrations",
+    description: "Build a dashboard, connect booking and payments, or give your team a tool for a job you do every day.",
     icon: "tools",
   },
 ];
 
 const questions = [
   {
-    question: "How much will my website cost?",
+    question: "How much will my project cost?",
     answer: "I quote each project individually. We agree on the pages, features, timeline, and payment milestones before work starts.",
   },
   {
     question: "Can you work with my existing site?",
     answer: "Yes. I’ll look at what you have first. Updating your current site or keeping the tools you already use may be the best fit.",
+  },
+  {
+    question: "Can you automate a process I already use?",
+    answer: "Yes. We’ll look at the steps your team repeats, what tools are involved, and where someone needs to review or approve the work. Then I’ll scope an automation around that process.",
   },
   {
     question: "What ongoing costs should I expect?",
@@ -55,9 +59,9 @@ export default function Home() {
               </picture>
             </div>
             <div className="hero-copy">
-              <p className="eyebrow hero-eyebrow">Independent web design · Greater Philadelphia</p>
-              <h1>Websites built<br /><span>to stand out.</span></h1>
-              <p className="hero-intro">I’m Ethan Witkowski. I design and build custom websites that help Philadelphia-area small businesses make a strong first impression.</p>
+              <p className="eyebrow hero-eyebrow">Independent design & development · Greater Philadelphia</p>
+              <h1>Websites.<br /><span>Automations.</span></h1>
+              <p className="hero-intro">I’m Ethan Witkowski. I build websites, connect apps, and automate repetitive work for small businesses across Greater Philadelphia.</p>
               <div className="actions">
                 <a className="button" href="/contact" data-track="cta_start_project">Start a project <span aria-hidden="true">↗</span></a>
                 <a className="button button-outline" href="#selected-work" data-track="view_work">See my work <span aria-hidden="true">↓</span></a>
@@ -109,8 +113,8 @@ export default function Home() {
         <section className="section-shell section-block home-approach" id="ownership" aria-label="Working with WiT Web Co.">
           <article className="approach-primary">
             <p className="eyebrow">Ownership</p>
-            <h2>Your website stays yours.</h2>
-            <p>You control your domain and accounts. After final payment, I hand over the project files and show you how to run the site.</p>
+            <h2>You own what I build.</h2>
+            <p>You control your accounts and domain where applicable. After final payment, I hand over the project files, documentation, and access you need to run what we built.</p>
             <a className="text-link" href="/services#ownership-details">How the handoff works <span aria-hidden="true">↗</span></a>
           </article>
           <article className="approach-secondary" id="about">
@@ -133,7 +137,7 @@ export default function Home() {
           </div>
         </section>
 
-        <ClosingBand title="Have a site in mind?" label="Tell me about it" />
+        <ClosingBand title="Have a project in mind?" label="Tell me about it" />
       </main>
       <SiteFooter />
     </>
